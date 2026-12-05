@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.1a2](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/tree/1.3.1a2) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/compare/1.3.1a1...1.3.1a2)
+
+**Merged pull requests:**
+
+- feat\(locale\): ship the four eu-ES dialogs en-US has and eu-ES did not [\#106](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/pull/106) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test\(e2e\): assert fixed-response text, not just intent routing [\#87](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/pull/87) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.3.1a1](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/tree/1.3.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/compare/1.3.0a2...1.3.1a1)
+
+**Merged pull requests:**
+
+- fix: remove dead no-argument setup\_locale\(\) call from test setup [\#86](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/pull/86) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.3.0a2](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/tree/1.3.0a2) (2026-11-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-easter-eggs/compare/1.3.0a1...1.3.0a2)
