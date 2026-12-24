@@ -40,31 +40,31 @@ class EasterEggsSkill(OVOSSkill):
             else get_default_tz()
         )
 
+    def _next_christmas_greeting(self):
+        """08:00 on the next 25 December, in the timezone of the user."""
+        now = datetime.now(self._get_user_tz())
+        greeting = now.replace(month=12, day=25, hour=8, minute=0, second=0, microsecond=0)
+        return greeting if greeting > now else greeting.replace(year=now.year + 1)
+
     def _set_easter_egg_events(self):
+        # Version 1.4.0a1 and older saved this schedule. Its name has a space, which a
+        # message type does not allow. cancel_scheduled_event only cancels a schedule
+        # that was made since the skill started.
+        self.bus.emit(
+            Message(
+                "mycroft.scheduler.remove_event",
+                {"event": f"{self.skill_id}:Christmas Day"},
+                {"skill_id": self.skill_id},
+            )
+        )
+        # The scheduler reads a number as seconds from now: give it a datetime.
         self.event_scheduler.schedule_repeating_event(
             self.handle_christmas_day,
-            datetime(
-                year=datetime.now().year,
-                month=12,
-                day=25,
-                hour=8,
-                tzinfo=self._get_user_tz(),
-            ).timestamp(),
+            self._next_christmas_greeting(),
             ANNUAL,
             {},
-            "Christmas Day",
-            {
-                "skill_id": self.skill_id,
-                "event": f"{self.skill_id}.christmas_day",
-                "time": datetime(
-                    year=datetime.now().year,
-                    month=12,
-                    day=25,
-                    hour=8,
-                    tzinfo=self._get_user_tz(),
-                ).timestamp(),
-                "repeat": ANNUAL,
-            },
+            "christmas_day",
+            {"skill_id": self.skill_id},
         )
 
     def handle_christmas_day(self, _: Message):
